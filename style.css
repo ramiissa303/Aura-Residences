@@ -1,0 +1,63 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background-color: #080808; color: #f5f5f5; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #10b981; border-radius: 3px; }
+
+/* Reusable icon container background (used on Standard & Modal icon boxes) */
+.icon-bg { background-color: rgba(16, 185, 129, 0.06); }
+
+/* Toast */
+@keyframes toastIn  { from { transform: translateY(24px) scale(0.97); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes toastOut { from { transform: translateY(0)  scale(1);    opacity: 1; } to { transform: translateY(24px) scale(0.97); opacity: 0; } }
+.toast-in  { animation: toastIn  0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+.toast-out { animation: toastOut 0.35s cubic-bezier(0.4,0,1,1) forwards; }
+
+/* Hero stagger */
+@keyframes riseUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.rise { opacity: 0; animation: riseUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+.d1 { animation-delay: 0.15s; } .d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; } .d4 { animation-delay: 0.6s; }
+.d5 { animation-delay: 0.75s; }
+
+/* Nav underline */
+.nav-link { position: relative; }
+.nav-link::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:#10b981; transition: width 0.3s ease; }
+.nav-link:hover::after { width:100%; }
+
+/* Property image zoom */
+.prop-img { transition: transform 0.75s cubic-bezier(0.4,0,0.2,1); }
+.prop-card:hover .prop-img { transform: scale(1.06); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Marquee */
+.marquee-inner { display: flex; gap: 3rem; white-space: nowrap; }
+
+/* Input select options */
+select option { background: #0a0a0a; color: #e5e5e5; }
+
+/* Modal entry */
+@keyframes modalIn { from { opacity:0; transform:scale(0.95) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+.modal-panel { animation: modalIn 0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* Spin */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+
+/* Emerald text glow on focus */
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 1px rgba(16,185,129,0.2), 0 0 16px rgba(16,185,129,0.08);
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .rise, .reveal { animation: none; opacity: 1; transform: none; transition: none; }
+  .prop-img { transition: none; }
+  .nav-link::after { transition: none; }
+}
